@@ -3,8 +3,8 @@ $currentDir = (Get-Location).Path
 $scriptDir = $PSScriptRoot
 
 # Check that current directory is called RIM-Tool
-if ($myVar -ne "RIM-Tool") {
-    Write-Host ":Deletion canceled: This script can only run from a folder callsed RIM-Tool" -ForegroundColor Yellow
+if ((Split-Path $currentDir -Leaf) -ne "RIM-Tool") {
+    Write-Host ":Deletion canceled: This script can only run from a folder called RIM-Tool" -ForegroundColor Yellow
     Write-Host "Directory name : $currentDir"
     exit }
 
