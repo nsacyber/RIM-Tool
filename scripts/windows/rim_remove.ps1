@@ -2,6 +2,12 @@
 $currentDir = (Get-Location).Path
 $scriptDir = $PSScriptRoot
 
+# Check that current directory is called RIM-Tool
+if ($myVar -ne "RIM-Tool") {
+    Write-Host ":Deletion canceled: This script can only run from a folder callsed RIM-Tool" -ForegroundColor Yellow
+    Write-Host "Directory name : $currentDir"
+    exit }
+
 # Verify the script is being called from the directory it is stored in
 if ($currentDir -ne $scriptDir) {
     Write-Host "Deletion canceled: This script must be run from the directory to be deleted." -ForegroundColor Red
@@ -22,7 +28,7 @@ Write-Host "Shortcut to delete  : $shortcutPath"
 $confirmation = Read-Host "Are you sure you want to proceed? (Y/N)"
 
 if ($confirmation -match '^[Yy]$') {
-  $targetDir = (Get-Location).Path
+  $targetDir = "RIM-Tool" # (Get-Location).Path
   Set-Location ..
   [Environment]::CurrentDirectory = (Get-Location).Path
    Start-Sleep -Milliseconds 200
