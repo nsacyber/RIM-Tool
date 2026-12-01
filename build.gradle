@@ -79,7 +79,7 @@ dependencies {
     implementation libs.jakartaJson
     runtimeOnly libs.parsson
 
-    runtimeOnly 'org.slf4j:slf4j-nop:2.0.17'
+    implementation 'org.slf4j:slf4j-nop:2.0.17'
 
     testImplementation libs.junit.jupiter
     testRuntimeOnly libs.junit.platform.launcher
@@ -276,9 +276,9 @@ tasks.register('buildZip', Zip) {
 
     // Include all files from scripts/windows at the root of the zip
     from('scripts/windows') {
-        into('/RIM-Tool/') // places scripts the main folder in the zip
+       include '*.ps1', '*.vbs'  // Add this line.
+       into('/RIM-Tool/')
     }
-
     // Include the JAR file from build/libs (or directly from the jar task output)
     from(tasks.named('jar')) {
         into('/RIM-Tool/') // places jar the main folder in the zip
