@@ -6,7 +6,7 @@ import java.util.concurrent.TimeUnit
 plugins {
     id 'java'
     id 'com.github.spotbugs' version '6.4.8'
-    id 'com.netflix.nebula.ospackage' version '12.2.0'
+    id 'com.netflix.nebula.ospackage' version '14.0.2'
     id 'org.owasp.dependencycheck' version '12.2.0'
 }
 
@@ -71,11 +71,15 @@ dependencyCheck {
 dependencies {
     implementation libs.authlete.cbor
     implementation libs.bouncycastle
-    implementation libs.glassfish.jakarta.json
     implementation libs.jcommander
 
     compileOnly libs.lombok
     annotationProcessor libs.lombok
+
+    implementation libs.jakartaJson
+    runtimeOnly libs.parsson
+
+    implementation 'org.slf4j:slf4j-nop:2.0.17'
 
     testImplementation libs.junit.jupiter
     testRuntimeOnly libs.junit.platform.launcher
@@ -84,16 +88,30 @@ dependencies {
     testAnnotationProcessor libs.lombok
 
     implementation 'org.hirs:HIRS_Utils'
+
+    implementation(platform('com.fasterxml.jackson:jackson-bom:2.22.3')) {
+        because 'Keep Jackson modules aligned on a version with fixes'
+    }
+    constraints {
+        implementation('com.google.guava:guava:33.7.2-jre') {
+            because 'Use an updated Guava version with fixes'
+        }
+    }
 }
 
 // Dependency resolutions
 configurations.configureEach {
-    exclude group: 'commons-logging', module: 'commons-logging'
 
+    exclude group: 'commons-logging', module: 'commons-logging'
+    exclude group: 'log4j'
+    exclude group: 'org.apache.logging.log4j'
+ 
     resolutionStrategy.eachDependency { DependencyResolveDetails details ->
-        if (details.requested.group == 'org.apache.logging.log4j') {
-            details.useVersion '2.26.1' // Force upgraded log4j version
+       
+        if (details.requested.group in ['log4j', 'org.apache.logging.log4j']) {
+            throw new GradleException("Blocked prohibited dependency: ${details.requested}")
         }
+
         if (details.requested.group == 'org.apache.commons' &&
                 details.requested.name == 'commons-lang3') {
             details.useVersion '3.20.0'  // Force upgraded commons-lang3 version
@@ -109,7 +127,8 @@ configurations.configureEach {
     }
     resolutionStrategy.dependencySubstitution {
         substitute module('io.airlift:aircompressor') using module('io.airlift:aircompressor-v3:3.5')
-        substitute module('org.bouncycastle:bcprov-jdk15on') using module('org.bouncycastle:bcprov-jdk18on:1.83')
+        substitute module('org.bouncycastle:bcprov-jdk15on') using module(
+                "org.bouncycastle:bcprov-jdk18on:${libs.versions.bouncyCastleVersion.get()}")
     }
 }
 
@@ -180,11 +199,12 @@ jar {
     manifest {
         attributes(
                 "Main-Class": "rimtool.Main",
+                'Implementation-Version': projectVersion,
                 'Class-Path':configurations.runtimeClasspath.files.collect { it.getName() }.join(' ')
         )
     }
     from {
-        configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
+         configurations.runtimeClasspath.collect { it.isDirectory() ? it : zipTree(it) }
     }
     into('lib') {
         from 'libs'
@@ -244,4 +264,27 @@ buildRpm {
 
 buildDeb {
     arch = 'amd64'
+}
+
+tasks.register('buildZip', Zip) {
+    // Ensures the JAR is built before zipping
+    dependsOn tasks.named('build')
+    duplicatesStrategy = DuplicatesStrategy.EXCLUDE
+    // Automatically outputs: <projectName>-<version>+<gitHash>.zip
+    archiveBaseName.set(project.name)
+    archiveVersion.set("$packageVersion")
+    destinationDirectory.set(layout.buildDirectory.dir('distributions'))
+
+    // Include all files from scripts/windows at the root of the zip
+    from('scripts/windows') {
+       include '*.ps1', '*.vbs'  // Add this line.
+       into('/RIM-Tool/')
+    }
+    // Include the JAR file from build/libs (or directly from the jar task output)
+    from(tasks.named('jar')) {
+        into('/RIM-Tool/') // places jar the main folder in the zip
+    }
+    from('data') {
+        into('/RIM-Tool/data') // places data folder under the main folder in the zip
+    }
 }

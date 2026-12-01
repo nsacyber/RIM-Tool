@@ -11,8 +11,17 @@
 # Build
 build/
 
+# Install Testing
+scripts/windows/data
+scripts/windows/rim-tool*.jar
+
 # MAC OSX Finder Files #
 .DS_Store
 
 # Log Files #
 *.log
+
+# Documentation #
+.venv/
+.cache/
+site/
