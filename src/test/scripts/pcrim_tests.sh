@@ -5,7 +5,7 @@ scriptDir=$(dirname -- "$(readlink -f -- "${BASH_SOURCE[0]}")")
 # relative path to data stored for the project
 dataDir=$scriptDir/../../../data
 # Temporary invocation for java call for the project
-rim="java -jar $scriptDir/../../../build/libs/rim-tool*.jar"
+rim="java -XX:ErrorFile=/dev/null -jar $scriptDir/../../../build/libs/rim-tool*.jar"
 
 # go to the script directory so everything runs smoothly ...
 pushd $dataDir > /dev/null
@@ -77,7 +77,7 @@ eval $rim verify -r pcrim --in tmp/laptop.supplemental.1.swidtag -p pcrim/RimSig
 rim_expected_pass_status $? "PC RIM TEST 15: PC Supplemental RIM Verify"
 
 echo "PC Client RIM TEST 16: Verify PC Client will fail if XML contains DOCTYPE"
-eval $rim verify -r pcrim --in pcrim/laptop.default.bad-xml-doctype.swidtag -p pcrim/RimSignCert.pem -t pcrim/RIMCaCert.pem  >>/dev/null
+eval $rim verify -r pcrim --in pcrim/laptop.default.bad-xml-doctype.swidtag -p pcrim/RimSignCert.pem -t pcrim/RIMCaCert.pem  >>/dev/null 2>&1
 rim_expected_fail_status $? "PC RIM TEST 16: PC RIM DOCTYPE present"
 
 rm -rf tmp
