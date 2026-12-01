@@ -14,7 +14,7 @@ As shown in a diagram[^3] of a CoRIM produced by the RATS WG, a CoRIM tag list c
 
 !!! Note
 
-    Currently, the RIM Tool only supports CoSWID (`corim_coswid`) and CoMID (`corim_comid`) options for CoRIMs.
+    Currently, the RIM Tool only supports CoRIM creation with CoMID tags (`corim_comid`).
 
 ### Signing
 

@@ -37,7 +37,7 @@ eval $rim verify -r cose --in $dataDir/cose/cosewg/sign-fail-02.cose -k $dataDir
 rim_expected_fail_status $? "CoseWG TEST 5: CoseWG sign-fail-01.cose"
 
 echo "COSE TEST 6: CoseWG sign-fail-03.cose has an incorrect signature algorithm"
-eval $rim verify -r cose --in $dataDir/cose/cosewg/sign-fail-01.cose -k $dataDir/cose/cosewg/signed-01.json.key  >>/dev/null
+eval $rim verify -r cose --in $dataDir/cose/cosewg/sign-fail-03.cose -k $dataDir/cose/cosewg/signed-01.json.key  >>/dev/null
 rim_expected_fail_status $? "CoseWG TEST 6: CoseWG sign-fail-03.cose"
 
 echo "COSE TEST 7: CoseWG sign-fail-04.cose has another incorrect signature algorithm"

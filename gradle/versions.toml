@@ -1,6 +1,7 @@
 [versions]
 authleteCborVersion = "1.21"
 bouncyCastleVersion = "1.83"
+glassfishJakartaJsonVersion = "2.0.1"
 jcommanderVersion = "3.0"
 lombokVersion = "1.18.42"
 
@@ -10,6 +11,7 @@ jupiterVersion = "6.0.3"
 [libraries]
 authlete-cbor = { module = "com.authlete:cbor", version.ref = "authleteCborVersion" }
 bouncycastle = { module = "org.bouncycastle:bcmail-jdk18on", version.ref = "bouncyCastleVersion" }
+glassfish-jakarta-json = { module = "org.glassfish:jakarta.json", version.ref = "glassfishJakartaJsonVersion" }
 jcommander = { module = "org.jcommander:jcommander", version.ref = "jcommanderVersion" }
 lombok = { module = "org.projectlombok:lombok", version.ref = "lombokVersion" }
 
