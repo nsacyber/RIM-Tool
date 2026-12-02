@@ -29,12 +29,20 @@ rim print -r <string> -i <file>
         ```shell
         cd /opt/rimtool/data
         ```
+    === "Windows"
+        ```shell
+        open the rim-tool terminal (double click the rim-tool icon)
+        ```
 
 Print a [TCG PC Client Base RIM](../RIMs/tcg-pc-client-rim.md):
 
 === "Linux"
     ```shell
     rim print -r pcrim --in pcrim/laptop.default.1.swidtag
+    ```
+=== "Windows"
+    ```text
+    rim print -r pcrim --in data\pcrim\laptop.default.1.swidtag
     ```
 
 Print a [CoRIM](../RIMs/corim.md) containing a CoMID:
@@ -43,3 +51,8 @@ Print a [CoRIM](../RIMs/corim.md) containing a CoMID:
     ```shell
     rim print -r corim_comid --in corim/corim_1.signed.corim.cose
     ```
+=== "Windows"
+    ```text
+    rim print -r corim_comid --in data\corim\corim_1.signed.corim.cose
+    ```
+
