@@ -4,20 +4,20 @@ title: Getting Started
 
 # Getting Started
 
-This tutorial walks you through creating a test PC Client RIM bundle for a Linux device using the `quick_pcrim.sh` helper. The bundle can also be used with HIRS for testing firmware validation. Windows support for the creating a test RIM Bundle is currently in development. 
+This tutorial walks you through creating a test PC Client RIM bundle for a Linux device using the `quick_pcrim.sh` helper. The bundle can also be used with HIRS for testing firmware validation. Support for creating a test RIM bundle on Windows is currently in development.
 
 The script captures a TPM event log, fills in the device's manufacturer and model, generates test signing certificates, and creates and verifies the bundle.
 
 !!! tip "Need to install the tool?"
 
-    Follow [Setup](setup.md#installation) to install on Linux or Windows, then return here to create your first bundle.
+    Follow [Setup](setup.md#installation) to install on Linux, then return here to create your first bundle. Windows installation instructions are also available, but this tutorial requires Linux.
 
 ## Before Starting
 
-- Install the `RIM-Tool`.
+- Install the `RIM-Tool` Linux package.
 - Have Bash, OpenSSL, `jq`, and `uuidgen` available.
-- On Linux insure a device with readable manufacturer/model information can be found under `/sys/devices/virtual/dmi/id/`.
-- Have a readable TPM event log at `/sys/kernel/security/tpm0/binary_bios_measurements` on Linux or C:\Windows\Logs\MeasuredBoot\ on Windows , or supply an existing event log (see below).
+- Ensure the Linux device has readable manufacturer/model information under `/sys/devices/virtual/dmi/id/`.
+- Have a readable TPM event log at `/sys/kernel/security/tpm0/binary_bios_measurements`, or supply an existing event log (see below).
 
 The script requires root privileges to read device information and write its output under `/opt/rimtool/data/local/`.
 

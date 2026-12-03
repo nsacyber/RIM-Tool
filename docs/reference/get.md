@@ -29,15 +29,15 @@ rim get -r <string> -i <file> -o <file>
 ## Examples
 
 !!! example "Before Starting"
-    Before running these examples, please ensure that you change into the `data` directory (requires [installation](../getting-started/setup.md#installation)):
+    After [installation](../getting-started/setup.md#installation), prepare your terminal:
     === "Linux"
+        Change into the installed `data` directory:
+
         ```shell
         cd /opt/rimtool/data
         ```
     === "Windows"
-        ```text
-        open the rim-tool terminal (double click the rim-tool icon)
-        ```
+        Double-click the **rim-tool** desktop shortcut to open PowerShell in the installation directory. Run the examples from that directory.
 
 Retrieve a payload from a signed [CoRIM](../RIMs/corim.md):
 
@@ -46,9 +46,10 @@ Retrieve a payload from a signed [CoRIM](../RIMs/corim.md):
     rim get -r corim_comid --in corim/corim_1.signed.corim.cose --out ~/corim_1.corim.cose
     ```
 === "Windows"
-    ```text
+    ```powershell
     rim get -r corim_comid --in data\corim\corim_1.signed.corim.cose --out $HOME\corim_1.corim.cose
     ```
+
 Retrieve a payload from a signed [CoSWID tag](../RIMs/coswid.md):
 
 === "Linux"
@@ -56,6 +57,6 @@ Retrieve a payload from a signed [CoSWID tag](../RIMs/coswid.md):
     rim get -r coswid --in coswid/coswid_rim_1.signed.coswid.cose --out ~/coswid_rim_1.coswid
     ```
 === "Windows"
-    ```text
-     rim get -r coswid --in data\coswid\coswid_rim_1.signed.coswid.cose --out $HOME\coswid_rim_1.coswid
+    ```powershell
+    rim get -r coswid --in data\coswid\coswid_rim_1.signed.coswid.cose --out $HOME\coswid_rim_1.coswid
     ```

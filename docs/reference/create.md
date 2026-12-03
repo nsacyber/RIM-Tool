@@ -56,15 +56,15 @@ Can optionally sign as well as create. Please see the [Sign](sign.md) command pa
 ## Examples
 
 !!! example "Before Starting"
-    Before running these examples, please ensure that you change into the `data` directory (requires [installation](../getting-started/setup.md#installation)):
+    After [installation](../getting-started/setup.md#installation), prepare your terminal:
     === "Linux"
+        Change into the installed `data` directory:
+
         ```shell
         cd /opt/rimtool/data
         ```
     === "Windows"
-        ```shell
-        open the rim-tool terminal (double click the rim-tool icon)
-        ```
+        Double-click the **rim-tool** desktop shortcut to open PowerShell in the installation directory. Run the examples from that directory.
 
 !!! note "Adapting the Examples"
 
@@ -77,7 +77,7 @@ Create a signed [TCG PC Client Base RIM](../RIMs/tcg-pc-client-rim.md):
     rim create -r pcrim -c pcrim/rim_fields.json -l pcrim/laptop.default.1.rimel -p pcrim/RimSignCert.pem -k pcrim/rimKey.pem --out ~/laptop.default.1.swidtag
     ```
 === "Windows"
-    ```text
+    ```powershell
     rim create -r pcrim -c data\pcrim\rim_fields.json -l data\pcrim\laptop.default.1.rimel -p data\pcrim\RimSignCert.pem -k data\pcrim\rimKey.pem --out $HOME\laptop.default.1.swidtag
     ```
 
@@ -88,9 +88,10 @@ Create an unsigned [CoSWID tag](../RIMs/coswid.md):
     rim create -r coswid -u -c coswid/coswid_rim_1.json --out ~/coswid_rim_1.coswid
     ```
 === "Windows"
-    ```shetextll
-    rim create -r coswid -u -c data\coswid\coswid_rim_1.json --out  $HOME\coswid_rim_1.coswid
+    ```powershell
+    rim create -r coswid -u -c data\coswid\coswid_rim_1.json --out $HOME\coswid_rim_1.coswid
     ```
+
 Create a [CoRIM](../RIMs/corim.md) using CoMID:
 
 === "Linux"
@@ -98,6 +99,6 @@ Create a [CoRIM](../RIMs/corim.md) using CoMID:
     rim create -r corim_comid -c corim/corim_1.json -k keys/COMP_OEM1_rim_signer_ecc_512_sha384.key -p certs/COMP_OEM1_rim_signer_ecc_512_sha384.pem --out ~/corim_1.corim.cose
     ```
 === "Windows"
-    ```text
+    ```powershell
     rim create -r corim_comid -c data\corim\corim_1.json -k data\keys\COMP_OEM1_rim_signer_ecc_512_sha384.key -p data\certs\COMP_OEM1_rim_signer_ecc_512_sha384.pem --out $HOME\corim_1.corim.cose
-    ``` 
+    ```
