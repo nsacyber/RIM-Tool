@@ -13,7 +13,11 @@ build/
 
 # Install Testing
 scripts/windows/data
+scripts/windows/pki
+scripts/windows/tmp
 scripts/windows/rim-tool*.jar
+scripts/windows/*.swidtag
+scripts/windows/*.rimel
 
 # MAC OSX Finder Files #
 .DS_Store
