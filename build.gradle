@@ -191,6 +191,7 @@ def projectVersion = rootProject.file('VERSION').text.trim()
 def packageVersion= "${projectVersion}.${buildTime}.${gitHash}.el9"
 
 jar {
+    dependsOn configurations.runtimeClasspath
     archiveVersion = projectVersion
     // Keep jar clean:
     exclude 'META-INF/*.SF', 'META-INF/*.DSA', 'META-INF/*.RSA', 'META-INF/*.MF'
