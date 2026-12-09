@@ -281,9 +281,14 @@ tasks.register('buildZip', Zip) {
     }
     // Include the JAR file from build/libs (or directly from the jar task output)
     from(tasks.named('jar')) {
-        into('/RIM-Tool/') // places jar the main folder in the zip
+        into('/RIM-Tool/') // places jar in the main folder in the zip
     }
+    // Include data files for running the help examples
     from('data') {
         into('/RIM-Tool/data') // places data folder under the main folder in the zip
+    }
+    // Include rim_fields.json for quick_rim.ps1
+    from('data/pcrim/rim_fields.json') {
+        into('/RIM-Tool/') // places json in the main folder in the zip
     }
 }
