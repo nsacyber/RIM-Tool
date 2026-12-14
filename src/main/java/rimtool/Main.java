@@ -15,10 +15,16 @@ import java.security.cert.CertificateFactory;
 import java.security.cert.X509Certificate;
 import java.util.Objects;
 
+import com.authlete.cbor.CBORDecoder;
+import com.authlete.cbor.CBORItem;
+import com.authlete.cbor.CBORPairList;
+import com.authlete.cbor.CBORTaggedItem;
 import hirs.utils.signature.cose.CoseAlgorithm;
 import hirs.utils.rim.ReferenceManifestValidator;
 import hirs.utils.rim.unsignedRim.GenericRim;
 import hirs.utils.rim.unsignedRim.cbor.ietfCorim.CoRimBuilder;
+import hirs.utils.rim.unsignedRim.cbor.ietfCorim.CoRim;
+import hirs.utils.rim.unsignedRim.cbor.ietfCorim.CoRimParser;
 import hirs.utils.rim.unsignedRim.xml.pcclientrim.PcClientRim;
 import hirs.utils.rim.unsignedRim.xml.tcgCompRimSwid.TcgComponentRimSwid;
 import hirs.utils.rim.unsignedRim.cbor.ietfCoswid.CoswidBuilder;
@@ -243,7 +249,14 @@ final class Main {
                 case GenericRim.RIMTYPE_COMP_COSWID:
                     print += new TcgCompRimCoswidParser(data).toString("pretty"); break;
                 case GenericRim.RIMTYPE_CORIM_COMID:
-                    print += new CoseParser(data).toString("pretty"); break;
+                    CBORItem corim = new CBORDecoder(data).next();
+                    if (corim instanceof CBORPairList || (corim instanceof CBORTaggedItem tagged
+                            && tagged.getTagNumber().longValue() == CoRim.TAGGED_CORIM_MAP)) {
+                        print += new CoRimParser(data).toString();
+                    } else {
+                        print += new CoseParser(data).toString("pretty");
+                    }
+                    break;
 
                 default:
                     System.out.println("Print for " + rimType
@@ -252,6 +265,9 @@ final class Main {
             }
         } catch (IOException e) {
             System.out.println("Error Reading file: " +  inFile + ". Error = " + e.getMessage());
+            System.exit(1);
+        } catch (RuntimeException e) {
+            System.out.println("Error Parsing RIM: " + inFile + ". Error = " + e.getMessage());
             System.exit(1);
         }
         System.out.println(print);
@@ -339,16 +355,16 @@ final class Main {
                         Files.write(outFilePath, corimBytes);
                         break;
                     default:
-                        System.out.println("Error: Create for a \"signed\" rim type of " + rimType
+                        System.out.println("Error: Create for an \"unsigned\" rim type of " + rimType
                                 + " is not currently supported.");
                         System.exit(1);
                 }
             }
         } catch (IOException e) {
-            System.out.println("Error Reading file: " +  configFile + ". Error = " + e.getMessage());
+            System.out.println("Error Creating RIM: " +  configFile + ". Error = " + e.getMessage());
             System.exit(1);
         } catch (Exception e) {
-            System.out.println("Error Creating Signature: " +  configFile + ". Error = " + e.getMessage());
+            System.out.println("Error Creating RIM: " +  configFile + ". Error = " + e.getMessage());
             System.exit(1);
         }
         System.out.println("Created a RIM of type  " + rimType + ", using configuration file "
