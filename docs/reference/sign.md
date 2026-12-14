@@ -45,20 +45,32 @@ For detached signing, retain the input payload and pass it to [`verify`](verify.
 ## Examples
 
 !!! example "Before Starting"
-    Before running these examples, please ensure that you change into the `data` directory (requires [installation](../getting-started/setup.md#installation)):
+    After [installation](../getting-started/setup.md#installation), prepare your terminal:
     === "Linux"
+        Change into the installed `data` directory:
+
         ```shell
         cd /opt/rimtool/data
         ```
+    === "Windows"
+        Double-click the **rim-tool** desktop shortcut to open PowerShell in the installation directory. Run the examples from that directory.
 
 Sign an unsigned [CoSWID tag](../RIMs/coswid.md):
 === "Linux"
     ```shell
     rim sign -r coswid --in coswid/coswid_rim_1.coswid -k keys/COMP_OEM1_rim_signer_ecc_512_sha384.key -p certs/COMP_OEM1_rim_signer_ecc_512_sha384.pem --out ~/coswid_rim_1.signed.coswid.cose
     ```
+=== "Windows"
+    ```powershell
+    rim sign -r coswid --in data\coswid\coswid_rim_1.coswid -k data\keys\COMP_OEM1_rim_signer_ecc_512_sha384.key -p data\certs\COMP_OEM1_rim_signer_ecc_512_sha384.pem --out $HOME\coswid_rim_1.signed.coswid.cose
+    ```
 
 Sign an unsigned [CoRIM](../RIMs/corim.md):
 === "Linux"
     ```shell
     rim sign -r corim_comid --in corim/corim_1.corim.cose -k keys/COMP_OEM1_rim_signer_ecc_512_sha384.key -p certs/COMP_OEM1_rim_signer_ecc_512_sha384.pem --out ~/corim_1.signed.corim.cose
+    ```
+=== "Windows"
+    ```powershell
+    rim sign -r corim_comid --in data\corim\corim_1.corim.cose -k data\keys\COMP_OEM1_rim_signer_ecc_512_sha384.key -p data\certs\COMP_OEM1_rim_signer_ecc_512_sha384.pem --out $HOME\corim_1.signed.corim.cose
     ```

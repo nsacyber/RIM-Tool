@@ -24,11 +24,15 @@ rim print -r <string> -i <file>
 ## Examples
 
 !!! example "Before Starting"
-    Before running these examples, please ensure that you change into the `data` directory (requires [installation](../getting-started/setup.md#installation)):
+    After [installation](../getting-started/setup.md#installation), prepare your terminal:
     === "Linux"
+        Change into the installed `data` directory:
+
         ```shell
         cd /opt/rimtool/data
         ```
+    === "Windows"
+        Double-click the **rim-tool** desktop shortcut to open PowerShell in the installation directory. Run the examples from that directory.
 
 Print a [TCG PC Client Base RIM](../RIMs/tcg-pc-client-rim.md):
 
@@ -36,10 +40,18 @@ Print a [TCG PC Client Base RIM](../RIMs/tcg-pc-client-rim.md):
     ```shell
     rim print -r pcrim --in pcrim/laptop.default.1.swidtag
     ```
+=== "Windows"
+    ```powershell
+    rim print -r pcrim --in data\pcrim\laptop.default.1.swidtag
+    ```
 
 Print a [CoRIM](../RIMs/corim.md) containing a CoMID:
 
 === "Linux"
     ```shell
     rim print -r corim_comid --in corim/corim_1.signed.corim.cose
+    ```
+=== "Windows"
+    ```powershell
+    rim print -r corim_comid --in data\corim\corim_1.signed.corim.cose
     ```
