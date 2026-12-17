@@ -12,8 +12,24 @@ Please see the [documentation](https://nsacyber.github.io/RIM-Tool/) for detaile
 
 Follow [Getting Started](docs/getting-started/index.md) to create a test PC Client RIM bundle with the Linux helper script.
 
-## Building
+## Installation
+Packages for this tool can be found on the [releases page](https://github.com/nsacyber/RIM-Tool/releases). Install the Java runtime required by your release and ensure `java` is available on `PATH`.
 
+### Linux
+To install this tool on a RHEL or Rocky Linux distro, use the following command (replace the asterisk with the full name of the downloaded package): 
+~~~
+sudo dnf install rim-tool*.rpm 
+~~~
+or for a Debian or Ubuntu Linux distro: 
+~~~
+sudo apt-get install ./rim-tool*.deb
+~~~
+### Windows
+To install this tool on Windows 11, first extract the ZIP archive titled `rim-tool*.zip` in File Explorer (replace the asterisk with the full name of the downloaded package); note that local policy settings may first require you to right-click the archive, click **Properties** and check **Unblock**, and then click **Apply**.
+
+From the extracted `RIM-Tool` folder, right-click `rim_install.ps1` and select **Run with PowerShell**. A shortcut labeled `rim-tool` should appear on your desktop. To open a terminal for running RIM Tool commands, double-click the `rim-tool` desktop shortcut.
+
+## Building
 In order to build from source, please first clone the project using `git clone --recursive`. This will properly initialize any submodules.
 
 The current source build requires JDK 25.
@@ -39,10 +55,9 @@ gradlew.bat clean build
 In both cases, the `rim-tool-X.X.jar` file should have been placed in the `build\libs\` folder relative to the repository root. When building inside WSL, follow the Linux instructions.
 
 ## Packaging 
+After building, the RIM Tool package can be found under `build/distributions/`, relative to the repository root.
 
-Packages for this tool can be found on the [releases page](https://github.com/nsacyber/RIM-Tool/releases).
-Currently, only packaging for Linux is supported. 
-
+### Linux
 To create an RPM package on a RHEL or Rocky Linux device, use the following command in the same directory: 
 ~~~
 ./gradlew buildRpm 
@@ -51,21 +66,14 @@ or for a Debian or Ubuntu Linux distro:
 ~~~
 ./gradlew buildDeb 
 ~~~
-The RIM Tool package can be found under `build/distributions/`, relative to the repository root.
+### Windows
+To create a ZIP package for Windows 11 and PowerShell, use the following command in the same directory:
+~~~
+.\gradlew buildZip
+~~~
 
-## Installing
-Currently, only install packages for Linux are supported. 
-
-To install this tool on a RHEL or Rocky Linux distro, use the following command from the same directory: 
-~~~
-sudo dnf install build/distributions/rim-tool*.rpm 
-~~~
-or for a Debian or Ubuntu Linux distro: 
-~~~
-sudo apt-get install ./build/distributions/rim-tool*.deb
-~~~
 ## Usage 
-The RIM Tool Linux packages create a `rim` command line shortcut. This can be invoked from a command line:
+Both Linux and Windows RIM Tool packages create a `rim` command line shortcut. This can be invoked from a command line:
 ~~~
 rim -h 
 ~~~
