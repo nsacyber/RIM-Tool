@@ -25,7 +25,9 @@ or for a Debian or Ubuntu Linux distro:
 sudo apt-get install ./rim-tool*.deb
 ~~~
 ### Windows
-To install this tool on Windows 11, first extract the ZIP archive titled `rim-tool*.zip` in File Explorer (replace the asterisk with the full name of the downloaded package); note that local policy settings may first require you to right-click the archive, click **Properties** and check **Unblock**, and then click **Apply**.
+To install this tool on Windows 11, first extract the ZIP archive titled `rim-tool*.zip` in File Explorer (replace the asterisk with the full name of the downloaded package).
+> [!NOTE]
+> Before extracting, local policy settings may require you to right-click the archive, click **Properties** and check **Unblock**, and then click **Apply**.
 
 From the extracted `RIM-Tool` folder, right-click `rim_install.ps1` and select **Run with PowerShell**. A shortcut labeled `rim-tool` should appear on your desktop. To open a terminal for running RIM Tool commands, double-click the `rim-tool` desktop shortcut.
 
